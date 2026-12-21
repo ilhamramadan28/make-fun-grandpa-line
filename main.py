@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
-"""Grandpa's Funniest One-Liner — two texts, one treasure hunt."""
+"""Grandpa's Funniest One-Liner — two separate texts, one treasure hunt.
+
+The entry is genuinely two messages: Grandpa texts once at 9:02 AM,
+then follows up a minute later when the safe hiding spot has already
+turned into a team treasure hunt. They are kept as two distinct
+messages and written on two separate lines.
+"""
 import os
 
-ENTRY = (
-    "9:02 AM: I hid your birthday $20 somewhere safe so I wouldn't forget it. "
-    "9:03 AM: Good news — it's now a treasure hunt, and we're a team. Love, Grandpa"
+MESSAGES = (
+    "9:02 AM: Hid your birthday $20 somewhere safe so I wouldn't forget it.",
+    "9:03 AM: Update: it's a treasure hunt now, and you're my teammate. Love, Grandpa",
 )
 
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    text = ENTRY.strip()
+    assert len(MESSAGES) == 2, "entry must be exactly two messages"
+    assert all(m.strip() == m and m for m in MESSAGES), "empty message"
+    text = "\n".join(MESSAGES)
     assert 1 <= len(text) <= 200, f"entry length {len(text)} outside 1-200"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
